@@ -1,18 +1,20 @@
 package com.sena.controllabs.repository;
 
-public class RolRepository {
+public interface RolRepository {
     
-package com.foodrescate.repository;
+package com.sena.controllabs.repository;
 
-import com.foodrescate.model.Rol;
+import com.sena.controllabs.entity.Rol;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
 
 @Repository
 public interface RolRepository extends JpaRepository<Rol, Integer> {
 
-    Rol findByNombreRol(String nombreRol);
+    Optional<Rol> findByNombreRol(String nombreRol);
 
+    boolean existsByNombreRol(String nombreRol);
 }
-
 }
